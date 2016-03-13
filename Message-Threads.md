@@ -18,4 +18,12 @@ Or, for connivence:
     message = thread.create_message "This is a cool test."
 
 Threads are extremely useful for storing a conversation, and are messages even grouped together in wit.ai logs.
-With wit_bot, threads also store context information, like state.
+With wit_bot, threads also store [context information][context], like state.
+
+Here's an [example script] taking advantage of threading along with state.
+
+
+Here's an [example script] taking advantage of threads and [context].
+
+[example script]: https://github.com/penne12/wit_bot/blob/master/examples/thread.rb
+[context]: https://github.com/penne12/wit_bot/wiki/Context
