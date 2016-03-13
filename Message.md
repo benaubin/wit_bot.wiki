@@ -1,4 +1,4 @@
-With wit_bot a message is a text_query that can be sent to wit.ai for processing (it's pretty much the entire purpose of wit_bot).
+With wit_bot, a message is a text query that can be sent to wit.ai for processing (it's pretty much the entire purpose of wit_bot).
 
 Create a message:
 
@@ -9,7 +9,7 @@ message = WitBot.thread.create_message "This is a cool test." # you can create m
 message = WitBot.create_message "This is a cool test." # Same as above.
 ```
 
-Once you've done so, you can send it to wit.ai for proccessing:
+Once you've done so, you can send it to wit.ai for processing:
 
 ```ruby
 message.send
