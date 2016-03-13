@@ -20,10 +20,37 @@ You can type something, and wit_bot will respond with what it understands (with 
 
 If it's more your style, you can get a JSON output.
 
-    $ wit -j
-    Starting Wit REPL:
-    wit:> This is a cool test.
-    {"_text":"This is a cool test.","confidence":0.571,"intent":"Test","entities":{"word":[{"type":"value","value":"This"}],"adjective":[{"type":"value","value":"cool"}],"thing":[{"type":"value","value":"test"}]}}
+$ wit -j
+Starting Wit REPL:
+wit:> This is a cool test.
+
+```json
+{
+  "_text": "This is a cool test.",
+  "confidence": 0.571,
+  "intent": "Test",
+  "entities": {
+    "word": [
+      {
+        "type": "value",
+        "value": "This"
+      }
+    ],
+    "adjective": [
+      {
+        "type": "value",
+        "value": "cool"
+      }
+    ],
+    "thing": [
+      {
+        "type": "value",
+        "value": "test"
+      }
+    ]
+  }
+}
+```
 
 You can also read have wit_bot read from stdin:
 
