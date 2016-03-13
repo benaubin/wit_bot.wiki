@@ -14,3 +14,14 @@ Once you've done so, you can send it to wit.ai for processing:
 ```ruby
 message.send
 ```
+
+After that's done, the follow attributes are set:
+
+```ruby
+message._text #=> the text wit.ai interpreted the message as.
+message.id #=> the id of the message wit.ai sent back 
+message.sent #=> true
+message._outcomes #=> raw outcomes
+message.outcomes #=> outcomes
+message.outcome #=> most probable outcome
+```
