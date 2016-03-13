@@ -14,7 +14,7 @@ Params:
 |-------------|-----------------------------------------|-------------|-----------------------------|
 |`id`         |The name of your intent                  | required    | :heavy_multiplication_x:    |
 |`states`     |States your intent acts on               | `[]`        | Only on create              |
-|`expressions`|The expressions your intent responds to  | `[]`        | :heavy_check_mark: [^1]     |
+|`expressions`|The expressions your intent responds to  | `[]`        | :heavy_check_mark: [*]      |
 |`doc`        |Human readable description of your intent| nil         | :heavy_check_mark:          |
 |`metadata`   |Metadata stored along the intent         | nil         | :heavy_check_mark:          |
 |`meta`       |A hash containing other data for wit     | {scopes:[]} | :heavy_check_mark:          |
@@ -24,6 +24,9 @@ intent = WitBot::WitModel::Intent.new("change_temp", doc: "Change the tempature"
 intent.create
 ```
 
+# Expressions
+
+
 [wit-guide]: https://wit.ai/docs/console/quickstart
 
-[^1]: Kinda
+[*]: Kinda
