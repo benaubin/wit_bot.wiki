@@ -1,4 +1,4 @@
-This is **extremely** long, so I moved it to a seprate page:
+This is **extremely** long, so I moved it to a separate page:
 
 ```ruby
 #<WitBot::Outcome:0x7fd60259d758
