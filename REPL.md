@@ -20,9 +20,11 @@ You can type something, and wit_bot will respond with what it understands (with 
 
 If it's more your style, you can get a JSON output.
 
+```
 $ wit -j
 Starting Wit REPL:
 wit:> This is a cool test.
+```
 
 ```json
 {
