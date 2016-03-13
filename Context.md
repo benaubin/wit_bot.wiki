@@ -1,6 +1,6 @@
 With wit_bot, context is stored in [threads] - **not messages**, so you should read up on threads to understand how they work.
 
-# Usage
+## Usage
 
 1. To use context, you'll need a thread:
 
