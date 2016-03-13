@@ -58,3 +58,6 @@ You can also read have wit_bot read from stdin:
 
     $ echo "This is a cool test." | wit -i -j
     {"_text":"This is a cool test.","confidence":0.571,"intent":"Test","entities":{"word":[{"type":"value","value":"This"}],"adjective":[{"type":"value","value":"cool"}],"thing":[{"type":"value","value":"test"}]}}
+
+
+It will take each line, process it, and return a JSON object (almost like a REPL, but uh...).
