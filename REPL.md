@@ -16,4 +16,4 @@ You can type something, and wit_bot will respond with what it understands (with 
     Starting Wit REPL:
     wit> This is a cool test.
 
-[![Output](http://i.imgur.com/5xSHGYT.png)](https://github.com/penne12/wit_bot/wiki/REPL-Output)
+[Click to see the entire output - it's somewhat long ![Output](http://i.imgur.com/5xSHGYT.png)](https://github.com/penne12/wit_bot/wiki/REPL-Output)
