@@ -16,3 +16,6 @@ Now, when creating a message, pass the thread as the first parameter:
 Or, for connivence:
 
     message = thread.create_message "This is a cool test."
+
+Threads are extremely useful for storing a conversation, and are messages even grouped together in wit.ai logs.
+With wit_bot, threads also store context information, like state.
