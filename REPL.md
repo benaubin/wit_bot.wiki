@@ -1,7 +1,6 @@
 To start a REPL, type
 
     $ wit
-
 You need either the `WIT_ACCESS_TOKEN` environmental variable set or to specify a token (`-t TOKEN`). 
 
 wit_bot will then load into a REPL:
@@ -61,3 +60,10 @@ You can also read have wit_bot read from stdin:
 
 
 It will take each line, process it, and return a JSON object until <kbd>CMD</kbd><kbd>D</kbd> is pressed (EOD is sent).
+
+
+For more information on usage, type
+
+```bash
+$ wit --help
+```
