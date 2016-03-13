@@ -10,12 +10,13 @@ intent WitBot::WitModel::Intent.new(id, doc: nil, metadata: nil, expressions: []
 
 Params:
 
-|Name         |Description                              |Default   |Changeable?                  |
-|-------------|-----------------------------------------|----------|-----------------------------|
-|`id`         |The name of your intent                  | required | :heavy_multiplication_x:    |
-|`states`     |States your intent acts on               | `[]`     | Only on create              |
-|`expressions`|The expressions your intent responds to  | `[]`     | Only on create              |
-|`doc`        |Human readable description of your intent| nil      | :heavy_check_mark:          |
-|`metadata`   |Metadata stored along the intent         | nil      | :heavy_check_mark:          |
+|Name         |Description                              |Default      |Changeable?                  |
+|-------------|-----------------------------------------|-------------|-----------------------------|
+|`id`         |The name of your intent                  | required    | :heavy_multiplication_x:    |
+|`states`     |States your intent acts on               | `[]`        | Only on create              |
+|`expressions`|The expressions your intent responds to  | `[]`        | Only on create              |
+|`doc`        |Human readable description of your intent| nil         | :heavy_check_mark:          |
+|`metadata`   |Metadata stored along the intent         | nil         | :heavy_check_mark:          |
+|`meta`       |A hash containing other data for wit     | {scopes:[]} | :heavy_check_mark:          |
 
 [wit-guide]: https://wit.ai/docs/console/quickstart
