@@ -24,9 +24,6 @@ intent = WitBot::WitModel::Intent.new("change_temp", doc: "Change the tempature"
 intent.create
 ```
 
-# Expressions
-
-
 [wit-guide]: https://wit.ai/docs/console/quickstart
 
-[*]: Kinda
+[*]: https://github.com/penne12/wit_bot/wiki/Expressions
