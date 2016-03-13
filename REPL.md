@@ -6,14 +6,26 @@ You need either the `WIT_ACCESS_TOKEN` environmental variable set or to specify 
 
 wit_bot will then load into a REPL:
 
-    $ bin/wit
+    $ wit
     Starting Wit REPL:
     wit> 
 
 You can type something, and wit_bot will respond with what it understands (with color):
 
-    $ bin/wit
+    $ wit
     Starting Wit REPL:
     wit> This is a cool test.
 
 [Click to see the entire output - it's somewhat long ![Output](http://i.imgur.com/5xSHGYT.png)](https://github.com/penne12/wit_bot/wiki/REPL-Output)
+
+If it's more your style, you can get a JSON output.
+
+    $ wit -j
+    Starting Wit REPL:
+    wit:> This is a cool test.
+    {"_text":"This is a cool test.","confidence":0.571,"intent":"Test","entities":{"word":[{"type":"value","value":"This"}],"adjective":[{"type":"value","value":"cool"}],"thing":[{"type":"value","value":"test"}]}}
+
+Starting Wit REPL:
+wit:> This is a cool test.
+{"_text":"This is a cool test.","confidence":0.571,"intent":"Test","entities":{"word":[{"type":"value","value":"This"}],"adjective":[{"type":"value","value":"cool"}],"thing":[{"type":"value","value":"test"}]}}
+
