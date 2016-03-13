@@ -24,6 +24,12 @@ intent = WitBot::WitModel::Intent.new("change_temp", doc: "Change the tempature"
 intent.create
 ```
 
+You can get all the requests like this:
+
+```ruby
+WitBot::WitModel::Intent.all
+```
+
 [wit-guide]: https://wit.ai/docs/console/quickstart
 
 [*]: https://github.com/penne12/wit_bot/wiki/Expressions
