@@ -27,6 +27,14 @@ With wit_bot, context is stored in [threads] - **not messages**, so you should r
     message.send
     ```
 
+You can also do:
+
+    ```ruby
+    message = WitBot.create_message "32 Degrees"
+    message.thread.context.state = 'how_cold'
+    message.send
+    ```
+
 Here's an [example script] taking advantage of threads and context.
 
 [example script]: https://github.com/penne12/wit_bot/blob/master/examples/thread.rb
