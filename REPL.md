@@ -62,6 +62,20 @@ You can also read have wit_bot read from stdin:
 It will take each line, process it, and return a JSON object until <kbd>CMD</kbd><kbd>D</kbd> is pressed (EOD is sent).
 
 
+While using the REPL, you can access the last message by typing `!`. You can access the outcome by typing `!!`. Anything after the exclamation point is evaluated as code:
+
+```
+wit > !
+  > message
+...
+wit > !!
+  > message.outcome
+...
+wit > !!intent
+  > message.outcome.intent
+...
+```
+
 For more information on usage, type
 
 ```bash
