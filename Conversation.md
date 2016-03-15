@@ -11,7 +11,7 @@ To send a message, do:
 ```ruby
 conversation.input "This is a cool test." # Marked as input (a user message)
 conversation.output "This is a cool test." # Marked as output (a bot message)
-conversation.send_message "This is a cool test." # Marked as input by default, unless 2nd arg responds to #bot? and returns true.
+conversation.send_message "This is a cool test." # Marked as input by default, unless 2nd arg is passed, responds to `#bot?`, and `#bot?` evaluates to true.
 ```
 
 
