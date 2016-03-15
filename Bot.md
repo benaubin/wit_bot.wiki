@@ -1,6 +1,6 @@
-Bots are cool - they listen for input in the form of messages from conversations, and then output text back to the user. 
+Bots are cool - they listen for input in the form of messages from conversations, and then output text back to the user. They extend from a [participant], so everything you can do with that can be done with a bot.
 
-Let's make a bot that agrees with the user. I'll be using this [wit app], although you could set one up for youself.
+Let's make a bot that agrees with the user. I'll be using this [wit app], although you can always set one up for yourself.
 
 1. Let's create the class. It should extend from `WitBot::Bot::Base`:
 
@@ -17,7 +17,7 @@ Let's make a bot that agrees with the user. I'll be using this [wit app], althou
     end
     ```
 
-3. To accept this intent, we just create a method, interpreting the message and sending a response with `#output`:
+3. To accept this intent, we just create a method, interpreting the message and sending a response with `#send_message`:
 
     ```ruby
     protected
@@ -28,7 +28,7 @@ Let's make a bot that agrees with the user. I'll be using this [wit app], althou
       adjective = outcome.entities["adjective"]
 
       msg = "Yup, that #{thing || 'thing'} is #{adjective || 'a word'}."
-      output msg
+      send_message msg
     end
     ```
 
@@ -47,5 +47,6 @@ Let's make a bot that agrees with the user. I'll be using this [wit app], althou
 
 You can check out the [example] for more info.
 
+[participant]: https://github.com/penne12/wit_bot/wiki/Participant
 [example]: https://github.com/penne12/wit_bot/blob/master/examples/bot.rb
 [wit app]: https://wit.ai/penne12/WitBot-Tester
