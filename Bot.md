@@ -17,7 +17,7 @@ Let's make a bot that agrees with the user. I'll be using this [wit app], althou
     end
     ```
 
-3. To accept this intent, we just create a method, interprating the message:
+3. To accept this intent, we just create a method, interpreting the message and sending a response with `#output`:
 
     ```ruby
     protected
@@ -28,24 +28,18 @@ Let's make a bot that agrees with the user. I'll be using this [wit app], althou
       adjective = outcome.entities["adjective"]
 
       msg = "Yup, that #{thing || 'thing'} is #{adjective || 'a word'}."
-    end
-    ```
-
-4. To output that message, just call `#output`
-
-    ```ruby
-   def on_Test(message)
-      outcome = message.outcome
-
-      thing = outcome.entities["thing"]
-      adjective = outcome.entities["adjective"]
-
-      msg = "Yup, that #{thing || 'thing'} is #{adjective || 'a word'}."
       output msg
     end
     ```
 
-5. Now, send a message like this:
+4. To create an instance of the bot, you pass a [conversation].
+
+    ```ruby
+    conversation = WitBot::Bot::Conversation::Base.new # Create a conversation
+    bot = Bot.new conversation # Create the bot
+    ```
+
+5. Now, send the conversation a message, and the bot will reply.
 
     ```ruby
     conversation.send_message "This is a cool test."
