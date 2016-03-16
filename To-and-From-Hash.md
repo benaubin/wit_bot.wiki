@@ -16,7 +16,9 @@ Now, to convert it back to a thread, just call `WitBot::MessageThread#from_hash`
 WitBot::MessageThread.from_hash hashed_thread
 ```
 
-Here's an [example using Conversations][conversation-example], and [another with bot messages][example-with-bot].
+**Pro-Tip:** The `#metadata` object on threads is never sent to wit.ai - It's extremely useful to store information alongside the thread when encoded to a hash.
+
+Here's an [example using conversations][conversation-example], and [another with conversations and bot messages][example-with-bot].
 
 [conversation-example]: https://github.com/penne12/wit_bot/blob/master/examples/hash.rb
 [example-with-bot]: https://github.com/penne12/wit_bot/blob/master/examples/hash_with_bot.rb
