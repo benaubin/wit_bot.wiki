@@ -16,7 +16,7 @@ Now, to convert it back to a thread, just call `WitBot::MessageThread#from_hash`
 WitBot::MessageThread.from_hash hashed_thread
 ```
 
-Here's an [example using Conversations][conversation-example], and [one that shows an example with messages from a bot][example-with-bot].
+Here's an [example using Conversations][conversation-example], and [another with bot messages][example-with-bot].
 
 [conversation-example]: https://github.com/penne12/wit_bot/blob/master/examples/hash.rb
 [example-with-bot]: https://github.com/penne12/wit_bot/blob/master/examples/hash_with_bot.rb
