@@ -102,14 +102,14 @@ class MessageBusListener < WitBot::Bot::Conversation::Participant
 end
 ```
 
-Now, let's add a way for a user to send a message to the conversation. For this, we'll use a simple HTTP POST request, with the `:text` param used for sending the message's text. We'll be using a background job to process the message, so all this controller will do is enqueue the MessageBusJob:
+Now, let's add a way for a user to send a message to the conversation. For this, we'll use a simple HTTP POST request, with the `:text` param used for sending the message's text. We'll be using a background job to process the message, so all this controller will do is enqueue the MessageBusJob. **Make sure to setup a route that points to this controller.**
 
 ```ruby
 class MessageBusController < ApplicationController
   before_action(only: [:send_message]){ doorkeeper_authorize! } # Make sure the user is authorized (replace with your own authentication logic)
   def send_message
-    MessageBusJob.perform_later current_user.id, params[:text] # Enque 
-    head :accepted
+    MessageBusJob.perform_later current_user.id, params[:text] # Enqueue 
+    head :accepted # Respond the with the HTTP Accepted status code.
   end
 end
 ```
@@ -132,5 +132,8 @@ class MessageBusJob < ActiveJob::Base
 end
 ```
 
+Now, to use your api, send your message to your MessageBusController endpoint with the text of the message in `params[:text]`. Your message hash will be transmitted back to the client using [message_bus]. You should go to [message_bus], and setup your client based on their guides. You'll probably also need to setup a background job library, for that purpose, I recommend GitHub's [resque].
 
+[resque]: https://github.com/resque/resque
+[message-bus]: https://github.com/SamSaffron/message_bus
 [ar-serial]: http://apidock.com/rails/ActiveRecord/Base/serialize/class
