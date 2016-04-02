@@ -139,7 +139,9 @@ class MessageBusJob < ActiveJob::Base
 end
 ```
 
-We'll want to make sure that old conversations (I recommend setting it to ones that have not been updated in the last 4 hours), are removed from the database. By that point, the user probably won't expect context to be saved, anyways.
+And... boom! Your bot can now accept and respond to messages! Awesome!
+
+But first, We'll want to make sure that old conversations are removed from the database to conserve space. By that point, the user probably won't expect context to be saved.
 
 I use [squeel] for SQL queries - but it's not required. My example won't work without it, but it's somewhat simple to replace it with a normal query.
 
