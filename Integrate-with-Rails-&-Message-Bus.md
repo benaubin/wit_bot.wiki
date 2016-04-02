@@ -46,12 +46,66 @@ Great! Now we can use `#object` and `#object=` to store and retrieve conversatio
 
 ```ruby
 class User 
+  has_one :conversation, dependent: :destroy
+end
 ```
 
-Now, let's add a way for a user to send a message to the conversation. For this, we'll use a simple HTTP POST request, with the `:text` param used for sending the message's text. We'll be using a background job to process the message, so all this controller will do is enqueue a message:
+> #### Side Note:
+> If you're thinking that the conversation will take up a lot of room in your database, you are correct. You'll want to destroy inactive conversations from the database every few hours. I'll be showing you how at the end of this tutorial.
+
+Now, let's setup a way for the server to send input and output. For this, we'll be using WitBot's `WitBot::Bot::Conversation::Participant` class, which allows us to create a listener and a speaker that participates (thus the name) in the conversation.
 
 ```ruby
-class MessageBusController < ApiController
+class MessageBusListener < WitBot::Bot::Conversation::Participant
+  attr_accessor :conversation_model, :user
+
+  # Initialize the conversation, set the local user, and add the bot to the message
+  def initialize(conversation, user)
+    # Send the conversation object to the parent class
+    super conversation.object
+
+    # Set instance variables (@conversation is the actual conversation object)
+    @conversation_model = conversation
+    @user = user
+    
+    # Add the bot to the conversation
+    PlanHWBot.new @conversation, @user
+  end
+
+  # A method that saves the conversation.
+  def save
+    @conversation_model.object = @conversation
+    @conversation_model.save
+  end
+
+  class << self
+    # A method to retrieve a listener from a user.
+    def from_user(user)
+      unless user.conversation # If the user doesn't have a conversation...
+        user.conversation = Conversation.new # Create one
+        user.save! # Save the user
+      end
+      MessageBusListener.new user.conversation, user # Create a new listener from the conversation and the user.
+    end
+  end
+
+  def bot?
+    false # Tell wit_bot that this class handles messages for a user.
+  end
+
+  # A method that's call on output of a message automatically by wit_bot
+  def on_output(message)
+    save # Once we output a message, save the user.
+    msg_hash = {text: message.text, bot: message.bot?} # Create a hash to send to the user
+    MessageBus.publish '/yourbotchannel', msg_hash, user_ids: [@user.id]
+  end
+end
+```
+
+Now, let's add a way for a user to send a message to the conversation. For this, we'll use a simple HTTP POST request, with the `:text` param used for sending the message's text. We'll be using a background job to process the message, so all this controller will do is enqueue the MessageBusJob:
+
+```ruby
+class MessageBusController < ApplicationController
   before_action(only: [:send_message]){ doorkeeper_authorize! } # Make sure the user is authorized (replace with your own authentication logic)
   def send_message
     MessageBusJob.perform_later current_user.id, params[:text] # Enque 
@@ -59,5 +113,24 @@ class MessageBusController < ApiController
   end
 end
 ```
+
+Now, we'll setup the job in your `app/jobs` folder. The job will retrieve the student from the database, get the MessageBusListener, and send the message as an input. WitBot will work it's magic, and send the user it's message once it's done.
+
+```ruby
+class MessageBusJob < ActiveJob::Base
+  queue_as :high
+
+  def perform(user_id, text)
+    # Make sure the user still exists
+    if (user = User.find_by_id user_id)
+      # Get the listener
+      listener = MessageBusListener.from_user user
+      # And send the message
+      listener.send_message text
+    end
+  end
+end
+```
+
 
 [ar-serial]: http://apidock.com/rails/ActiveRecord/Base/serialize/class
