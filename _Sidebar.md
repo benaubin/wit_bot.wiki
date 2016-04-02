@@ -1,12 +1,20 @@
-## Getting started
+## Getting Started
 - Learn how to use [wit.ai](https://wit.ai/docs/console/quickstart)
 - Learn how to send a [message](https://github.com/penne12/wit_bot/wiki/Message)
 
-## Dive deeper
+## Dive Deeper
 - Learn how to use [message threads](https://github.com/penne12/wit_bot/wiki/Message-Threads)
   - Learn how to use [context](https://github.com/penne12/wit_bot/wiki/Context)
-- Learn how to create wit entities
+- Learn how to create wit models
   - [Intents](https://github.com/penne12/wit_bot/wiki/Intents)
   - Entities (*documentation coming soon*, very similar to Intents)
-- Learn how to track [conversations](https://github.com/penne12/wit_bot/wiki/Conversation)
+- Learn how to use [conversations](https://github.com/penne12/wit_bot/wiki/Conversation)
 - Learn to use the [REPL](https://github.com/penne12/wit_bot/wiki/REPL)
+
+## Create Bots
+- Learn how to use [conversations](https://github.com/penne12/wit_bot/wiki/Conversation)
+- Learn how to use [participants](https://github.com/penne12/wit_bot/wiki/Participant)
+- Learn how to use [bots](https://github.com/penne12/wit_bot/wiki/Bot)
+
+## Integrate it
+- Learn how to use it with [Rails & message_bus](https://github.com/penne12/wit_bot/wiki/Integrate-with-Rails-&-Message-Bus)
