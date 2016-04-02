@@ -30,7 +30,7 @@ class YourBot < WitBot::Bot::Base
 end
 ```
 
-Now, let's create a model that holds a conversation. We'll take advantage of the fact that most wit_bot objects can be serialized and deserialized to a hash. We'll also be taking advantage of [`ActiveRecord::Base#serialize`][ar-serial], which allows us to store objects as json in attribute and retrieve them from the database as the object.
+Now, let's create a model that holds a conversation. We'll take advantage of the fact that most wit_bot objects can be serialized and deserialized to a hash ([more details][wit_bot-hash]). We'll also be taking advantage of [`ActiveRecord::Base#serialize`][ar-serial], which allows us to store objects as json in attribute and retrieve them from the database as the object.
 
 ```ruby
 class Conversation < ActiveRecord::Base
@@ -193,6 +193,7 @@ You're done. You've made it so that your app can accept a message, create a resp
 - You should setup a background job library if you don't already have one, for that purpose, I recommend GitHub's [resque]. 
 - Read [clockwork]'s guide, and make sure you have a solution for running it in production (it doesn't run alongside your app, but instead in it's own process).
 
+[wit_bot-hash]: https://github.com/penne12/wit_bot/wiki/To-and-From-Hash
 [bots]: https://github.com/penne12/wit_bot/wiki/Bot
 [conversations]: https://github.com/penne12/wit_bot/wiki/Conversation
 [participant]: https://github.com/penne12/wit_bot/wiki/Participant
