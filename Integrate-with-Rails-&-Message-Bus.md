@@ -76,7 +76,7 @@ class MessageBusListener < WitBot::Bot::Conversation::Participant
     @user = user
     
     # Add the bot to the conversation
-    PlanHWBot.new @conversation, @user
+    YourBot.new @conversation, @user
   end
 
   # A method that saves the conversation.
