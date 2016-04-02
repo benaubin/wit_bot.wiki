@@ -2,9 +2,6 @@ Creating a web-based chat app is somewhat confusing to figure out (even with wit
 
 First, you should familiarize yourself both with wit.ai's concepts, and the concepts in wit_bot, including [bots] and [conversations].
 
-[bots]: https://github.com/penne12/wit_bot/wiki/Bot
-[conversations]: https://github.com/penne12/wit_bot/wiki/Conversation
-
 If you're on Rails, and you want to make your app able to respond to messages, read on!
 
 First, create your bot, I recommend placing it in the `app/wit_bot` directory. You'll probably want to initialize the bot with the user, to be able to access the user's data in your responses.
@@ -196,6 +193,8 @@ You're done. You've made it so that your app can accept a message, create a resp
 - You should setup a background job library if you don't already have one, for that purpose, I recommend GitHub's [resque]. 
 - Read [clockwork]'s guide, and make sure you have a solution for running it in production (it doesn't run alongside your app, but instead in it's own process).
 
+[bots]: https://github.com/penne12/wit_bot/wiki/Bot
+[conversations]: https://github.com/penne12/wit_bot/wiki/Conversation
 [participant]: https://github.com/penne12/wit_bot/wiki/Participant
 [clockwork]: https://github.com/tomykaira/clockwork
 [squeel]: https://github.com/activerecord-hackery/squeel
