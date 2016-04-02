@@ -4,6 +4,13 @@ If you're on Rails, and you want to make your app able to respond to messages, r
 
 First, create your bot, I recommend placing it in the `app/wit_bot` directory. You'll probably want to initialize the bot with the user, to be able to access the user's data in your responses.
 
+You'll need the [message_bus] gem for this tutorial. Add it to your gem file, and `bundle`.
+
+```ruby
+# For messages
+gem 'message_bus', '~> 2.0.0.beta.5'
+```
+
 You'll have something like this:
 
 ```ruby
@@ -147,7 +154,7 @@ class ClearConversationsJob < ActiveJob::Base
 end
 ```
 
-Now, you'll want to install the [clockwork] gem (unless you already have job scheduler, in which case, by all means, use that one).
+Now, you'll want to install the [clockwork] gem (unless you already have job scheduler, in which case, by all means, use that one). Add this to your gem file, and `bundle`.
 
 ```ruby
 # For scheduled jobs
