@@ -187,6 +187,7 @@ You're done. You've made it so that your app can accept a message, create a resp
 - Setup your client: Send an ajax request to your MessageBusController endpoint with the text of the message in `params[:text]`. Your message hash will be transmitted back to the client using [message_bus]. You should go to 
 [message_bus], and setup your client based on their guides.
 - You should setup a background job library if you don't already have one, for that purpose, I recommend GitHub's [resque]. 
+- Read [clockwork]'s guide, and make sure you have a solution for running it in production (it doesn't run alongside your app, but instead in it's own proccess).
 
 [clockwork]: https://github.com/tomykaira/clockwork
 [squeel]: https://github.com/activerecord-hackery/squeel
