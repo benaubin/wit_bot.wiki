@@ -1,6 +1,9 @@
 Creating a web-based chat app is somewhat confusing to figure out (even with wit.ai), which is why I've made a wiki page about it. Yay!
 
-First, you should familiarize yourself both with wit.ai's concepts, and the concepts in wit_bot, including bots and conversations.
+First, you should familiarize yourself both with wit.ai's concepts, and the concepts in wit_bot, including [bots] and [conversations].
+
+[bots]: https://github.com/penne12/wit_bot/wiki/Bot
+[conversations]: https://github.com/penne12/wit_bot/wiki/Conversation
 
 If you're on Rails, and you want to make your app able to respond to messages, read on!
 
@@ -62,7 +65,7 @@ end
 > #### Side Note:
 > If you're thinking that the conversation will take up a lot of room in your database, you are correct. You'll want to destroy inactive conversations from the database every few hours. I'll be showing you how at the end of this tutorial.
 
-Now, let's setup a way for the server to send input and output. For this, we'll be using WitBot's `WitBot::Bot::Conversation::Participant` class, which allows us to create a listener and a speaker that participates (thus the name) in the conversation.
+Now, let's setup a way for the server to send input and output. For this, we'll be using WitBot's [`WitBot::Bot::Conversation::Participant`][participant] class, which allows us to create a listener and a speaker that participates (thus the name) in the conversation.
 
 ```ruby
 class MessageBusListener < WitBot::Bot::Conversation::Participant
@@ -193,6 +196,7 @@ You're done. You've made it so that your app can accept a message, create a resp
 - You should setup a background job library if you don't already have one, for that purpose, I recommend GitHub's [resque]. 
 - Read [clockwork]'s guide, and make sure you have a solution for running it in production (it doesn't run alongside your app, but instead in it's own process).
 
+[participant]: https://github.com/penne12/wit_bot/wiki/Participant
 [clockwork]: https://github.com/tomykaira/clockwork
 [squeel]: https://github.com/activerecord-hackery/squeel
 [resque]: https://github.com/resque/resque
