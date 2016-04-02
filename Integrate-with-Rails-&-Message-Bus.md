@@ -97,7 +97,7 @@ class MessageBusListener < WitBot::Bot::Conversation::Participant
   def on_output(message)
     save # Once we output a message, save the user.
     msg_hash = {text: message.text, bot: message.bot?} # Create a hash to send to the user
-    MessageBus.publish '/yourbotchannel', msg_hash, user_ids: [@user.id]
+    MessageBus.publish '/yourbotchannel', msg_hash, user_ids: [@user.id] # Send the message to the user.
   end
 end
 ```
@@ -132,8 +132,57 @@ class MessageBusJob < ActiveJob::Base
 end
 ```
 
-Now, to use your api, send your message to your MessageBusController endpoint with the text of the message in `params[:text]`. Your message hash will be transmitted back to the client using [message_bus]. You should go to [message_bus], and setup your client based on their guides. You'll probably also need to setup a background job library, for that purpose, I recommend GitHub's [resque].
+We'll want to make sure that old conversations (I recommend setting it to ones that have not been updated in the last 4 hours), are removed from the database. By that point, the user probably won't expect context to be saved, anyways.
 
+I use [squeel] for SQL queries - but it's not required. My example won't work without it, but it's somewhat simple to replace it with a normal query.
+
+```ruby
+class ClearConversationsJob < ActiveJob::Base
+  queue_as :low
+
+  def perform
+    # Find all conversations not updated in the last 4 hours, and destroy them.
+    Conversation.where{ updated_at <= 4.hours.ago }.destroy_all
+  end
+end
+```
+
+Now, you'll want to install the [clockwork] gem (unless you already have job scheduler, in which case, by all means, use that one).
+
+```ruby
+# For scheduled jobs
+gem 'clockwork', '~> 1.2.0'
+```
+
+In the root of your project, create a `clock.rb` file, and set it to run the ClearConversationsJob every hour:
+
+```ruby
+require 'clockwork'
+
+require_relative 'config/boot'
+require_relative 'config/environment'
+
+module Clockwork
+  every(1.hour, 'Clear Old Conversations') { ClearConversationsJob.perform_later }
+end
+```
+
+And run it:
+
+```bash
+$ clockwork clock.rb
+```
+
+You're done. You've made it so that your app can accept a message, create a response, and send it back to the user. Awesome! You should give yourself a pat on the back.
+
+**What's next?**
+
+- Setup your client: Send an ajax request to your MessageBusController endpoint with the text of the message in `params[:text]`. Your message hash will be transmitted back to the client using [message_bus]. You should go to 
+[message_bus], and setup your client based on their guides.
+- You should setup a background job library if you don't already have one, for that purpose, I recommend GitHub's [resque]. 
+
+[clockwork]: https://github.com/tomykaira/clockwork
+[squeel]: https://github.com/activerecord-hackery/squeel
 [resque]: https://github.com/resque/resque
-[message-bus]: https://github.com/SamSaffron/message_bus
+[message_bus]: https://github.com/SamSaffron/message_bus
 [ar-serial]: http://apidock.com/rails/ActiveRecord/Base/serialize/class
