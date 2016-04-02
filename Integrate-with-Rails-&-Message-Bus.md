@@ -1,4 +1,6 @@
-Creating a web-based chat app is somewhat confusing to figure out, which is why I've made a wiki page about it. Yay!
+Creating a web-based chat app is somewhat confusing to figure out (even with wit.ai), which is why I've made a wiki page about it. Yay!
+
+First, you should familiarize yourself both with wit.ai's concepts, and the concepts in wit_bot, including bots and conversations.
 
 If you're on Rails, and you want to make your app able to respond to messages, read on!
 
