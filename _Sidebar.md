@@ -1,5 +1,6 @@
 ## Getting Started
 - Learn how to use [wit.ai](https://wit.ai/docs/console/quickstart)
+- [Setup][setup] the gem
 - Learn how to send a [message](https://github.com/penne12/wit_bot/wiki/Message)
 
 ## Dive Deeper
