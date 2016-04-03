@@ -6,9 +6,12 @@ If you're on Rails, and you want to make your app able to respond to messages, r
 
 If you don't feel like learning, you can run the generators. This doesn't include the job to clear old conversations, though. Each set of generators bellow are equivalent.
 
+To generate the model:
+
     $ rails generate wit_bot:model
     $ rails generate wit_bot:model User
 
+To generate the message_bus listener:
 
     $ rails generate wit_bot:message_bus BotName
     $ rails generate wit_bot:message_bus BotName User
