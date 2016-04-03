@@ -17,5 +17,5 @@ Here's how to get started with wit_bot in 3 steps:
 - Learn how to use [bots](https://github.com/penne12/wit_bot/wiki/Bot)
 
 ## Integrate it
-- Learn how to use it with your web framework of choice & [message_bus](https://github.com/penne12/wit_bot/wiki/Integrate-with-Message-Bus)
+- Learn how to use [your web framework of choice & message_bus](https://github.com/penne12/wit_bot/wiki/Integrate-with-Message-Bus)
 - Learn how to [store conversations in ActiveRecord](https://github.com/penne12/wit_bot/wiki/Storing-Conversations-in-ActiveRecord)
