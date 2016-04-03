@@ -4,15 +4,9 @@ First, you should familiarize yourself both with wit.ai's concepts, and the conc
 
 If you're on Rails or many other frameworks that work with message_bus, and you want to make your app able to respond to messages, read on! You'll learn a lot about how wit_bot works.
 
-If you don't feel like learning, you can run the generators. This doesn't include [the job to clear old conversations](#clear-conversations-job), though. Each set of generators below are equivalent.
+If you don't feel like learning, you can run the generators. The generators below are equivalent.
 
 ### Generators
-
-To generate the model:
-
-    $ rails generate wit_bot:model
-    $ rails generate wit_bot:model User
-
 To generate the message_bus listener:
 
     $ rails generate wit_bot:message_bus BotName
