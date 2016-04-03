@@ -2,7 +2,7 @@ Creating a web-based chat app is somewhat confusing to figure out (even with wit
 
 First, you should familiarize yourself both with wit.ai's concepts, and the concepts in wit_bot, including [bots] and [conversations].
 
-If you're on Rails, and you want to make your app able to respond to messages, read on! You'll learn a lot about how wit_bot works.
+If you're on Rails or many other frameworks that work with message_bus, and you want to make your app able to respond to messages, read on! You'll learn a lot about how wit_bot works.
 
 If you don't feel like learning, you can run the generators. This doesn't include [the job to clear old conversations](#clear-conversations-job), though. Each set of generators below are equivalent.
 
