@@ -19,4 +19,4 @@ Here's how to get started with wit_bot in 3 steps:
 ## Integrate it
 - [Use message_bus to send messages to web clients.](https://github.com/penne12/wit_bot/wiki/Integrate-with-Message-Bus)
 - [Store conversations in ActiveRecord.](https://github.com/penne12/wit_bot/wiki/Storing-Conversations-in-ActiveRecord)
-  - [Clear old conversations with Clockwork.](https://github.com/penne12/wit_bot/wiki/Clear-Old-Conversations-in-ActiveRecord-with-Clockwork-and-ActiveJob)
+  - [Clear old conversations with Clockwork and ActiveJob.](https://github.com/penne12/wit_bot/wiki/Clear-Old-Conversations-in-ActiveRecord-with-Clockwork-and-ActiveJob)
