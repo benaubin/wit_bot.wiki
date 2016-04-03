@@ -32,6 +32,12 @@ end
 
 Now, let's create a model that holds a conversation. We'll take advantage of the fact that most wit_bot objects can be serialized and deserialized to a hash ([more details][wit_bot-hash]). We'll also be taking advantage of [`ActiveRecord::Base#serialize`][ar-serial], which allows us to store objects as json in attribute and retrieve them from the database as the object.
 
+Create the migration...
+
+    $ rails g migration Conversation object:text
+
+...and the model:
+
 ```ruby
 class Conversation < ActiveRecord::Base
   belongs_to :user
