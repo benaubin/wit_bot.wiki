@@ -38,3 +38,8 @@ And run it:
 ```bash
 $ clockwork clock.rb
 ```
+
+Yay! Old conversations will be cleared every hour!
+
+[clockwork]: https://github.com/tomykaira/clockwork
+[squeel]: https://github.com/activerecord-hackery/squeel
