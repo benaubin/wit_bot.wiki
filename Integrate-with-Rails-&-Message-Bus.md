@@ -6,6 +6,8 @@ If you're on Rails, and you want to make your app able to respond to messages, r
 
 If you don't feel like learning, you can run the generators. This doesn't include [the job to clear old conversations](#clear-conversations-job), though. Each set of generators below are equivalent.
 
+### Generators
+
 To generate the model:
 
     $ rails generate wit_bot:model
@@ -17,37 +19,20 @@ To generate the message_bus listener:
     $ rails generate wit_bot:message_bus BotName User
     $ rails generate wit_bot:message_bus BotName User /witbot
 
-First, create your bot, I recommend placing it in the `app/wit_bot` directory. You'll probably want to initialize the bot with the user, to be able to access the user's data in your responses.
+First, create your bot, I recommend placing it in the `app/wit_bot` directory. You'll probably want to initialize the bot with the user, to be able to access the user's data in your responses. Here's the [documentation][bots], read up on it and create a bot.
 
-You'll need the [message_bus] gem for this tutorial. Add it to your `Gemfile`, and `bundle`.
+Now, you'll need the [message_bus] gem for this tutorial. Add it to your `Gemfile`, and `bundle`.
 
 ```ruby
 # For messages
 gem 'message_bus', '~> 2.0.0.beta.5'
 ```
 
-You'll have something like this:
-
-```ruby
-class YourBot < WitBot::Bot::Base
-  intents :hello
-
-  def initialize(conversation, user)
-    super conversation
-    @user = user
-  end
-
-  def on_hello(_)
-    send_message "Hi #{@user.name}!"
-  end
-end
-```
-
 Now, let's create a model that holds a conversation. We'll take advantage of the fact that most wit_bot objects can be serialized and deserialized to a hash ([more details][wit_bot-hash]). We'll also be taking advantage of [`ActiveRecord::Base#serialize`][ar-serial], which allows us to store objects as json in attribute and retrieve them from the database as the object.
 
 Create the migration...
 
-    $ rails g migration CreateConversations object:text
+    $ rails g migration CreateConversations object:text user:references
 
 ...and the model:
 
@@ -77,6 +62,11 @@ class User
   has_one :conversation, dependent: :destroy
 end
 ```
+
+You can also run the generator (both commands are equivalent):
+
+    $ rails generate wit_bot:model
+    $ rails generate wit_bot:model User
 
 > #### Side Note:
 > If you're thinking that the conversation will take up a lot of room in your database, you are correct. You'll want to destroy inactive conversations from the database every few hours. I'll be showing you how at the end of this tutorial.
