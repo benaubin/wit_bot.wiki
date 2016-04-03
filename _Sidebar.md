@@ -5,9 +5,6 @@
 ## Dive Deeper
 - Learn how to use [message threads](https://github.com/penne12/wit_bot/wiki/Message-Threads)
   - Learn how to use [context](https://github.com/penne12/wit_bot/wiki/Context)
-- Learn how to create wit models
-  - [Intents](https://github.com/penne12/wit_bot/wiki/Intents)
-  - Entities (*documentation coming soon*, very similar to Intents)
 - Learn how to use [conversations](https://github.com/penne12/wit_bot/wiki/Conversation)
 - Learn to use the [REPL](https://github.com/penne12/wit_bot/wiki/REPL)
 
