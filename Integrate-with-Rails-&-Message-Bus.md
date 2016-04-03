@@ -4,7 +4,7 @@ First, you should familiarize yourself both with wit.ai's concepts, and the conc
 
 If you're on Rails, and you want to make your app able to respond to messages, read on! You'll learn a lot about how wit_bot works.
 
-If you don't feel like learning, you can run the generators. This doesn't include the job to clear old conversations, though. Each set of generators bellow are equivalent.
+If you don't feel like learning, you can run the generators. This doesn't include [the job to clear old conversations](#clear-conversations-job), though. Each set of generators below are equivalent.
 
 To generate the model:
 
@@ -162,6 +162,7 @@ end
 
 And... boom! Your bot can now accept and respond to messages! Awesome!
 
+<a id="clear-conversations-job"></a>
 But first, We'll want to make sure that old conversations are removed from the database to conserve space. By that point, the user probably won't expect context to be saved.
 
 I use [squeel] for SQL queries - but it's not required. My example won't work without it, but it's somewhat simple to replace it with a normal query.
