@@ -28,10 +28,11 @@ Now, you'll need the [message_bus] gem for this tutorial. Add it to your `Gemfil
 gem 'message_bus', '~> 2.0.0.beta.5'
 ```
 
+### Model
+
 You'll want to create a model for storing conversations if you haven't already - here's [the guide][store-in-ar] for that.
 
-> #### Side Note:
-> If you're thinking that the conversation will take up a lot of room in your database, you are correct. You'll want to destroy inactive conversations from the database every few hours. I'll be showing you how at the end of this tutorial.
+### Message Bus Listener
 
 Now, let's setup a way for the server to send input and output. For this, we'll be using WitBot's [`WitBot::Bot::Conversation::Participant`][participant] class, which allows us to create a listener and a speaker that participates (thus the name) in the conversation.
 
@@ -82,6 +83,8 @@ class MessageBusListener < WitBot::Bot::Conversation::Participant
 end
 ```
 
+### Controller
+
 Now, let's add a way for a user to send a message to the conversation. For this, we'll use a simple HTTP POST request, with the `:text` param used for sending the message's text. We'll be using a background job to process the message, so all this controller will do is enqueue the MessageBusJob. **Make sure to setup a route that points to this controller.**
 
 ```ruby
@@ -93,6 +96,8 @@ class MessageBusController < ApplicationController
   end
 end
 ```
+
+### Job
 
 Now, we'll setup the job in your `app/jobs` folder. The job will retrieve the student from the database, get the MessageBusListener, and send the message as an input. WitBot will work it's magic, and send the user it's message once it's done.
 
