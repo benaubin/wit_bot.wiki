@@ -15,6 +15,6 @@ conversation.send_message "This is a cool test." # Marked as input by default, u
 ```
 
 
-[participant]:
+[participant]: https://github.com/penne12/wit_bot/wiki/Participant
 [bot]: https://github.com/penne12/wit_bot/wiki/Bot
 [Observable]: http://docs.ruby-lang.org/en/2.2.0/Observable.html
