@@ -13,7 +13,11 @@ To generate the message_bus listener:
     $ rails generate wit_bot:message_bus BotName User
     $ rails generate wit_bot:message_bus BotName User /witbot
 
+### Guide
+
 First, create your bot, I recommend placing it in the `app/wit_bot` directory. You'll probably want to initialize the bot with the user, to be able to access the user's data in your responses. Here's the [documentation][bots], read up on it and create a bot.
+
+### Dependencies
 
 Now, you'll need the [message_bus] gem for this tutorial. Add it to your `Gemfile`, and `bundle`.
 
@@ -22,6 +26,9 @@ Now, you'll need the [message_bus] gem for this tutorial. Add it to your `Gemfil
 gem 'message_bus', '~> 2.0.0.beta.5'
 ```
 
+> **Side Note:**
+> With it's default configuration, [message_bus] requires redis. You should either read up on the [docs][message_bus] for message_bus to use a different storage solution, or add the redis gem to your Gemfile.
+ 
 ### Model
 
 You'll want to create a model for storing conversations if you haven't already - here's [the guide][store-in-ar] for that.
