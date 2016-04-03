@@ -4,6 +4,10 @@ I use [squeel] for SQL queries - but it's not required. My example won't work wi
 
 Read [clockwork]'s guide, and make sure you have a solution for running it in production (it doesn't run alongside your app, but instead in it's own process).
 
+You should make sure that you have a good solution for running jobs in the background. I recommend GitHub's [resque].
+
+## Guide
+
 First, let's create the job. It doesn't need a high priority in resque, so `queue_as` should be `:low`. All that the job needs to do is find all conversations not updated since last 4 hours ago, and destroy them all.
 
 ```ruby
@@ -45,5 +49,6 @@ $ clockwork clock.rb
 
 Yay! Old conversations will be cleared every hour!
 
+[resque]: https://github.com/resque/resque
 [clockwork]: https://github.com/tomykaira/clockwork
 [squeel]: https://github.com/activerecord-hackery/squeel
