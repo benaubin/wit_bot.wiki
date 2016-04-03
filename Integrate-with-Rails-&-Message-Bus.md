@@ -9,6 +9,7 @@ If you don't feel like learning, you can run the generators. This doesn't includ
     $ rails generate wit_bot:model
     $ rails generate wit_bot:model User
 
+
     $ rails generate wit_bot:message_bus BotName
     $ rails generate wit_bot:message_bus BotName User
     $ rails generate wit_bot:message_bus BotName User /witbot
