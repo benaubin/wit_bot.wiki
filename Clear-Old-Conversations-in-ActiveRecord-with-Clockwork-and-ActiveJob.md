@@ -2,6 +2,8 @@ We'll want to make sure that old conversations are removed from the database to 
 
 I use [squeel] for SQL queries - but it's not required. My example won't work without it, but it's somewhat simple to replace it with a normal query.
 
+Read [clockwork]'s guide, and make sure you have a solution for running it in production (it doesn't run alongside your app, but instead in it's own process).
+
 ```ruby
 class ClearConversationsJob < ActiveJob::Base
   queue_as :low
