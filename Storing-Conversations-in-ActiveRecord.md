@@ -2,7 +2,7 @@ Let's create a model that holds a conversation. We'll take advantage of the fact
 
 
 > #### Side Note:
-> If you're thinking that the conversation will take up a lot of room in your database, you are correct. You'll want to destroy inactive conversations from the database every few hours. Here's the [guide][clear-conversations].
+> If you're thinking that storing conversations will take up a lot of room in your database, you are correct. You'll want to destroy inactive conversations from the database every few hours. Here's the [guide][clear-conversations] on setting up a job to clear old conversations.
 
 You can use the generator (both commands are equivalent), or do it manually with the guide.
 
@@ -48,5 +48,6 @@ end
 
 And you're done! Yay!
 
+[clear-conversations]: https://github.com/penne12/wit_bot/wiki/Clear-Old-Conversations-in-ActiveRecord-with-Clockwork-and-ActiveJob
 [wit_bot-hash]: https://github.com/penne12/wit_bot/wiki/To-and-From-Hash
 [ar-serial]: http://apidock.com/rails/ActiveRecord/Base/serialize/class
