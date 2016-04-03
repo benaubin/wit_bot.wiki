@@ -48,6 +48,7 @@ end
 
 And you're done! Yay!
 
+[clockwork]: https://github.com/tomykaira/clockwork
 [clear-conversations]: https://github.com/penne12/wit_bot/wiki/Clear-Old-Conversations-in-ActiveRecord-with-Clockwork-and-ActiveJob
 [wit_bot-hash]: https://github.com/penne12/wit_bot/wiki/To-and-From-Hash
 [ar-serial]: http://apidock.com/rails/ActiveRecord/Base/serialize/class
