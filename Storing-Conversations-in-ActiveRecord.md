@@ -1,5 +1,9 @@
 Let's create a model that holds a conversation. We'll take advantage of the fact that most wit_bot objects can be serialized and deserialized to a hash ([more details][wit_bot-hash]). We'll also be taking advantage of [`ActiveRecord::Base#serialize`][ar-serial], which allows us to store objects as json in attribute and retrieve them from the database as the object.
 
+
+> #### Side Note:
+> If you're thinking that the conversation will take up a lot of room in your database, you are correct. You'll want to destroy inactive conversations from the database every few hours. Here's the [guide][clear-conversations].
+
 You can use the generator (both commands are equivalent), or do it manually with the guide.
 
 ## Generator
@@ -41,3 +45,8 @@ class User
   has_one :conversation, dependent: :destroy
 end
 ```
+
+And you're done! Yay!
+
+[wit_bot-hash]: https://github.com/penne12/wit_bot/wiki/To-and-From-Hash
+[ar-serial]: http://apidock.com/rails/ActiveRecord/Base/serialize/class
