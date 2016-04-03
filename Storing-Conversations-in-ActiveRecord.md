@@ -2,7 +2,7 @@ Let's create a model that holds a conversation. We'll take advantage of the fact
 
 
 > #### Side Note:
-> If you're thinking that storing conversations will take up a lot of room in your database, you are correct. You'll want to destroy inactive conversations from the database every few hours. Here's the [guide][clear-conversations] on setting up a job to clear old conversations.
+> If you're thinking that storing conversations will take up a lot of room in your database, you are correct. You'll want to destroy inactive conversations from the database every few hours. Here's the [guide][clear-conversations] on setting up a job to clear old conversations with [Clockwork].
 
 You can use the generator (both commands are equivalent), or do it manually with the guide.
 
