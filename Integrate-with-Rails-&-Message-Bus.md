@@ -34,7 +34,7 @@ Now, let's create a model that holds a conversation. We'll take advantage of the
 
 Create the migration...
 
-    $ rails g migration Conversation object:text
+    $ rails g migration CreateConversations object:text
 
 ...and the model:
 
