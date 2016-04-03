@@ -45,6 +45,10 @@ Let's make a bot that agrees with the user. I'll be using this [wit app], althou
     conversation.send_message "This is a cool test."
     ```
 
+On Rails? Use the bot generator:
+
+    rails g wit_bot:bot [BotName] [optional: intents]
+
 You can check out the [example] for more info.
 
 [participant]: https://github.com/penne12/wit_bot/wiki/Participant
