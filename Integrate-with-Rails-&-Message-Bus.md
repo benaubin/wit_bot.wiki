@@ -162,8 +162,9 @@ end
 
 And... boom! Your bot can now accept and respond to messages! Awesome!
 
-<a id="clear-conversations-job"></a>
+<a id="clear-conversations-job">
 But first, We'll want to make sure that old conversations are removed from the database to conserve space. By that point, the user probably won't expect context to be saved.
+</a>
 
 I use [squeel] for SQL queries - but it's not required. My example won't work without it, but it's somewhat simple to replace it with a normal query.
 
