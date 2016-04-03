@@ -2,7 +2,16 @@ Creating a web-based chat app is somewhat confusing to figure out (even with wit
 
 First, you should familiarize yourself both with wit.ai's concepts, and the concepts in wit_bot, including [bots] and [conversations].
 
-If you're on Rails, and you want to make your app able to respond to messages, read on!
+If you're on Rails, and you want to make your app able to respond to messages, read on! You'll learn a lot about how wit_bot works.
+
+If you don't feel like learning, you can run the generators. This doesn't include the job to clear old conversations, though. Each set of generators bellow are equivalent.
+
+    $ rails generate wit_bot:model
+    $ rails generate wit_bot:model User
+
+    $ rails generate wit_bot:message_bus BotName
+    $ rails generate wit_bot:message_bus BotName User
+    $ rails generate wit_bot:message_bus BotName User /witbot
 
 First, create your bot, I recommend placing it in the `app/wit_bot` directory. You'll probably want to initialize the bot with the user, to be able to access the user's data in your responses.
 
