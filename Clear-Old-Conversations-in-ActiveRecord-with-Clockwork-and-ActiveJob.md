@@ -6,6 +6,10 @@ Read [clockwork]'s guide, and make sure you have a solution for running it in pr
 
 You should make sure that you have a good solution for running jobs in the background. I recommend GitHub's [resque].
 
+## Generator
+
+    $ rails generate wit_bot:clear_conversations_job
+
 ## Guide
 
 First, let's create the job. It doesn't need a high priority in resque, so `queue_as` should be `:low`. All that the job needs to do is find all conversations not updated since last 4 hours ago, and destroy them all.
